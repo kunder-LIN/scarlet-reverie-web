@@ -12,15 +12,21 @@ progress{width:min(25rem,76vw);accent-color:#b7caa2}.sr{position:absolute;width:
 </style>
 </head>
 <body>
-<canvas id="unity-canvas" tabindex="0" aria-label="緋紅往昔校園。WASD 或方向鍵移動，點地面前往，M 開啟地圖，E 互動。"></canvas>
+<canvas id="unity-canvas" tabindex="0" aria-label="緋紅往昔校園。WASD 或方向鍵移動，點地面前往，M 開啟地圖，E 互動，Esc 開啟設定。"></canvas>
 <output class="sr" id="campus-place" aria-live="polite"></output>
 <div id="loading" role="status"><h1>校園新手大廳</h1><progress max="1" value="0"></progress><p id="load-status">正在開啟南校門…</p></div>
 <script src="Build/Web_Public.loader.js"></script>
 <script>
 const canvas=document.getElementById("unity-canvas");
+// 遊戲設定裡選的畫布像素密度上限（0 = 裝置原生）；沒設定過就維持最多 1.5x。不會超過螢幕本身的密度。
+function startPixelRatio(){
+  const native=devicePixelRatio||1;let saved=NaN;
+  try{saved=parseFloat(localStorage.getItem("campus.pixelRatio"));}catch(e){}
+  return saved>0?Math.min(saved,native):saved===0?native:Math.min(native,1.5);
+}
 createUnityInstance(canvas,{dataUrl:"Build/Web_Public.data.unityweb",frameworkUrl:"Build/Web_Public.framework.js.unityweb",
   codeUrl:"Build/Web_Public.wasm.unityweb",streamingAssetsUrl:"StreamingAssets",companyName:"Scarlet Reverie",
-  productName:"校園新手大廳",productVersion:"1",devicePixelRatio:Math.min(devicePixelRatio||1,1.5)},
+  productName:"校園新手大廳",productVersion:"1",devicePixelRatio:startPixelRatio()},
   value=>document.querySelector("progress").value=value).then(()=>{document.getElementById("loading").hidden=true;canvas.focus();})
   .catch(()=>{document.getElementById("load-status").textContent="校園載入失敗，請檢查瀏覽器是否支援 WebGL 2。";});
 </script>
