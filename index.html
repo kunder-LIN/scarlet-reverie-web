@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>校園新手大廳｜緋紅往昔</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#263b3a;color:#f0ebe0;font:16px/1.6 system-ui,sans-serif}
+canvas{width:100vw;height:100dvh;display:block;outline:none}
+#loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#263b3a}
+#loading[hidden]{display:none}h1{font:500 2.5rem serif;letter-spacing:.14em;margin:0 0 .65rem}
+progress{width:min(25rem,76vw);accent-color:#b7caa2}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="0" aria-label="緋紅往昔校園。WASD 或方向鍵移動，點地面前往，M 開啟地圖，E 互動。"></canvas>
+<output class="sr" id="campus-place" aria-live="polite"></output>
+<div id="loading" role="status"><h1>校園新手大廳</h1><progress max="1" value="0"></progress><p id="load-status">正在開啟南校門…</p></div>
+<script src="Build/Web_Public.loader.js"></script>
+<script>
+const canvas=document.getElementById("unity-canvas");
+createUnityInstance(canvas,{dataUrl:"Build/Web_Public.data.unityweb",frameworkUrl:"Build/Web_Public.framework.js.unityweb",
+  codeUrl:"Build/Web_Public.wasm.unityweb",streamingAssetsUrl:"StreamingAssets",companyName:"Scarlet Reverie",
+  productName:"校園新手大廳",productVersion:"1",devicePixelRatio:Math.min(devicePixelRatio||1,1.5)},
+  value=>document.querySelector("progress").value=value).then(()=>{document.getElementById("loading").hidden=true;canvas.focus();})
+  .catch(()=>{document.getElementById("load-status").textContent="校園載入失敗，請檢查瀏覽器是否支援 WebGL 2。";});
+</script>
+</body></html>
